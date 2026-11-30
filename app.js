@@ -42,6 +42,7 @@ const picks = [...document.querySelectorAll('[data-pick]')];
 const photosByPost = picks.map(pick => pick.dataset.photos.split(' '));
 let currentPick = 0;
 let currentPhoto = 0;
+let pointerOpener = null;
 
 function showPick(index, photoIndex = 0) {
   currentPick = index;
@@ -93,7 +94,8 @@ function stepPhoto(direction) {
 }
 
 picks.forEach((pick, index) => {
-  pick.addEventListener('click', () => {
+  pick.addEventListener('click', event => {
+    pointerOpener = event.detail > 0 ? pick : null;
     viewer.showModal();
     showPick(index);
     updateGridPreviews();
@@ -101,7 +103,12 @@ picks.forEach((pick, index) => {
 });
 get('viewer-prev').addEventListener('click', () => stepPhoto(-1));
 get('viewer-next').addEventListener('click', () => stepPhoto(1));
-viewer.addEventListener('close', () => viewerVideo.pause());
+viewer.addEventListener('close', () => {
+  viewerVideo.pause();
+  // Closing with Escape can make the restored pointer opener match :focus-visible.
+  if (pointerOpener && document.activeElement === pointerOpener) pointerOpener.blur();
+  pointerOpener = null;
+});
 viewer.addEventListener('keydown', event => {
   if (event.target === viewerVideo) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
