@@ -4,12 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A New York City photo journal.">
+  <link rel="canonical" href="https://lenafye.github.io/lena-journal/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lenafye.github.io/lena-journal/">
+  <meta property="og:title" content="lena’s journal">
+  <meta property="og:description" content="A New York City photo journal.">
+  <meta property="og:image" content="https://lenafye.github.io/lena-journal/assets/2026-11-23-zwirner-chelsea-01.jpg">
+  <meta property="og:image:alt" content="A framed Yoshitomo Nara drawing at Zwirner Gallery.">
+  <meta name="twitter:card" content="summary_large_image">
   <title>lena’s journal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=DM+Sans:wght@400..700&amp;family=Inter:wght@600..700&amp;display=swap">
   <link rel="stylesheet" href="style.css?v=sep4-crop-1">
-  <script defer src="app.js?v=mobile-audio-mix-1"></script>
+  <script>
+    history.scrollRestoration = 'manual';
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      addEventListener('pageshow', () => window.scrollTo(0, 0), { once: true });
+    }
+  </script>
+  <script defer src="app.js?v=mobile-audio-mix-2"></script>
 </head>
 <body class="field-guide">
   <header class="masthead site-header">

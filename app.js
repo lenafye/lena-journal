@@ -98,6 +98,9 @@ function stepPhoto(direction) {
 
 picks.forEach((pick, index) => {
   pick.addEventListener('click', event => {
+    if (audioMix && audioMix.context.state !== 'running') {
+      audioMix.context.resume().catch(() => {});
+    }
     pointerOpener = event.detail > 0 ? pick : null;
     viewer.showModal();
     showPick(index);
@@ -481,6 +484,8 @@ function startAudioMix() {
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return;
   if (!audioMix) {
+    // Request the media playback audio route on browsers that expose it.
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     const context = new AudioContext();
     const musicGain = context.createGain();
     musicGain.connect(context.destination);
