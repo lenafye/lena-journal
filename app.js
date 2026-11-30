@@ -56,9 +56,14 @@ function showPick(index, photoIndex = 0) {
   image.hidden = isVideo;
   viewerVideo.hidden = !isVideo;
   if (isVideo) {
+    viewerVideo.muted = false;
     viewerVideo.src = photo;
     viewerVideo.setAttribute('aria-label', 'Video from ' + place);
-    viewerVideo.play().catch(() => {});
+    viewerVideo.play().catch(error => {
+      if (error.name !== 'NotAllowedError' || !viewer.open || viewerVideo.hidden || viewerVideo.getAttribute('src') !== photo) return;
+      viewerVideo.muted = true;
+      viewerVideo.play().catch(() => {});
+    });
   } else {
     viewerVideo.pause();
     image.style.setProperty('--photo', `url("${photo}")`);
