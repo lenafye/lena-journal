@@ -242,33 +242,24 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
 @media (prefers-reduced-motion: reduce) { .pick-preview { display: none; } }
 .pick-caption {
   position: absolute;
-  inset: auto 0 0;
+  inset: 0;
   display: grid;
+  align-content: start;
   gap: 2px;
-  padding: 28px 13px 11px;
-  background: linear-gradient(transparent, #14110eda);
-  color: #fff;
-}
-.pick-caption {
+  padding: clamp(12px, 2.3vw, 32px);
+  background: #fff;
+  color: #171717;
+  opacity: 0;
+  pointer-events: none;
   font: 650 clamp(13px, 1.06vw, 16px)/1.16 'Inter', Arial, sans-serif;
   letter-spacing: -.02em;
   text-transform: uppercase;
 }
-.pick-caption time { display: block; }
 .pick-place { font-weight: 700; }
 .pick-caption .pick-place { font-size: 1.14em; }
 .lookbook-pick:focus-visible { outline: 2px solid #b80048; outline-offset: -5px; z-index: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .pick-caption {
-    inset: 0;
-    align-content: start;
-    padding: clamp(12px, 2.3vw, 32px);
-    background: #fff;
-    color: #171717;
-    opacity: 0;
-    transition: opacity 120ms ease;
-  }
-  .pick-caption time { color: inherit; }
+@media (min-width: 810px) and (hover: hover) and (pointer: fine) {
+  .pick-caption { transition: opacity 120ms ease; }
   .lookbook-pick:hover .pick-caption, .lookbook-pick:focus-visible .pick-caption { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -329,9 +320,11 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
 .field-guide .pick-dialog button:not(:disabled):hover { color: #f69aba; }
 .field-guide .pick-dialog button:disabled { opacity: .3; cursor: default; }
 .pick-dialog :focus-visible { outline-color: #fff; }
-@media (max-width: 620px) {
+@media (width < 810px) {
   .lookbook { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pick-caption { padding: 27px 10px 9px; }
+  .lookbook-pick { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 620px) {
   .field-guide .cards { grid-template-columns: 1fr; }
 }
 
