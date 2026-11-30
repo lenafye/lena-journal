@@ -305,10 +305,6 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   text-transform: uppercase;
 }
 .viewer-meta time { color: #d2d2d2; }
-@media (max-width: 620px) {
-  .viewer-spread { grid-template-columns: 1fr; gap: 12px; }
-  .viewer-media { width: min(calc(100vw - 88px), calc(100svh - 150px)); }
-}
 .pick-dialog .viewer-close { position: absolute; top: 8px; right: 12px; padding: 0; background: transparent; }
 .field-guide .pick-dialog button {
   width: 44px;
@@ -321,8 +317,39 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
 .field-guide .pick-dialog button:disabled { opacity: .3; cursor: default; }
 .pick-dialog :focus-visible { outline-color: #fff; }
 @media (width < 810px) {
+  .field-guide .site-header { justify-content: center; }
   .lookbook { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lookbook-pick { aspect-ratio: 4 / 5; }
+  .pick-dialog { height: 100dvh; overflow: hidden; }
+  .pick-dialog[open] { display: block; }
+  .viewer-spread { position: relative; display: block; height: 100%; touch-action: pan-y pinch-zoom; }
+  .viewer-media { width: 100%; height: 100%; aspect-ratio: auto; }
+  .viewer-meta {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 36px 17px calc(20px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(transparent, #000b);
+    pointer-events: none;
+  }
+  .pick-dialog[data-video] .viewer-meta {
+    inset: 0 0 auto;
+    padding: calc(19px + env(safe-area-inset-top, 0px)) 66px 32px 17px;
+    background: linear-gradient(#000b, transparent);
+  }
+  .pick-dialog .viewer-close {
+    z-index: 1;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    background: #0006;
+    border-radius: 50%;
+  }
+  .field-guide .pick-dialog .viewer-arrow { position: absolute; top: calc(50% - 22px); z-index: 1; }
+  #viewer-prev { left: 10px; }
+  #viewer-next { right: 10px; }
+  .field-guide .pick-dialog .viewer-arrow:not(:focus-visible) {
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
 }
 @media (max-width: 620px) {
   .field-guide .cards { grid-template-columns: 1fr; }

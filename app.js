@@ -53,6 +53,7 @@ function showPick(index, photoIndex = 0) {
   const photos = photosByPost[currentPick];
   const photo = photos[currentPhoto];
   const isVideo = photo.endsWith('.mp4');
+  viewer.toggleAttribute('data-video', isVideo);
   image.hidden = isVideo;
   viewerVideo.hidden = !isVideo;
   if (isVideo) {
@@ -108,6 +109,30 @@ viewer.addEventListener('keydown', event => {
     stepPhoto(event.key === 'ArrowLeft' ? -1 : 1);
   }
 });
+
+const viewerSpread = viewer.querySelector('.viewer-spread');
+let swipeStart = null;
+
+viewerSpread.addEventListener('touchstart', event => {
+  swipeStart = null;
+  if (!viewer.open || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  if (event.target === viewerVideo && touch.clientY > viewerVideo.getBoundingClientRect().bottom - 52) return;
+  swipeStart = touch;
+}, { passive: true });
+
+viewerSpread.addEventListener('touchend', event => {
+  const start = swipeStart;
+  swipeStart = null;
+  if (!start || event.touches.length !== 0) return;
+  const end = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
+  if (!end) return;
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.5) stepPhoto(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+viewerSpread.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
 
 const gridPreviews = [...document.querySelectorAll('.pick-preview')];
 const previewMotion = matchMedia('(prefers-reduced-motion: reduce)');
