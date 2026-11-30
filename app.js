@@ -59,8 +59,9 @@ function showPick(index, photoIndex = 0) {
   image.hidden = isVideo;
   viewerVideo.hidden = !isVideo;
   if (isVideo) {
-    // On mobile, an audible video can interrupt the music player's audio.
-    viewerVideo.muted = mobileViewer.matches && !radio.paused && !radio.ended;
+    // Preserve the song on mobile when Web Audio mixing is unavailable.
+    viewerVideo.muted = mobileViewer.matches && !radio.paused && !radio.ended &&
+      audioMix?.context.state !== 'running';
     viewerVideo.src = photo;
     viewerVideo.setAttribute('aria-label', 'Video from ' + place);
     viewerVideo.play().catch(error => {
@@ -473,6 +474,35 @@ const radioToggle = get('radio-toggle');
 const radioProgress = get('radio-progress');
 const radioStatus = get('radio-status');
 const radioStart = 14;
+let audioMix;
+
+function startAudioMix() {
+  if (!mobileViewer.matches && !audioMix) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  if (!audioMix) {
+    const context = new AudioContext();
+    const musicGain = context.createGain();
+    musicGain.connect(context.destination);
+    context.createMediaElementSource(radio).connect(musicGain);
+    context.createMediaElementSource(viewerVideo).connect(context.destination);
+    audioMix = { context, musicGain };
+  }
+  audioMix.context.resume().catch(() => {});
+}
+
+function updateMusicGain() {
+  if (!audioMix) return;
+  const { context, musicGain } = audioMix;
+  const clipAudible = viewer.open && !viewerVideo.hidden && !viewerVideo.muted &&
+    !viewerVideo.paused && !viewerVideo.ended;
+  musicGain.gain.setTargetAtTime(clipAudible ? 0.25 : 1, context.currentTime, 0.06);
+}
+
+for (const event of ['playing', 'pause', 'ended', 'emptied', 'volumechange']) {
+  viewerVideo.addEventListener(event, updateMusicGain);
+}
+viewer.addEventListener('close', updateMusicGain);
 
 async function playRadio() {
   if (radio.ended || radio.currentTime < radioStart) radio.currentTime = radioStart;
@@ -486,6 +516,7 @@ radioToggle.addEventListener('click', async () => {
   }
   try {
     radioStatus.textContent = '';
+    startAudioMix();
     await playRadio();
   } catch {
     radioStatus.textContent = 'Could not play Green Spore Valley.';
