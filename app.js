@@ -58,6 +58,7 @@ function showPick(index, photoIndex = 0) {
   if (isVideo) {
     viewerVideo.src = photo;
     viewerVideo.setAttribute('aria-label', 'Video from ' + place);
+    viewerVideo.play().catch(() => {});
   } else {
     viewerVideo.pause();
     image.style.setProperty('--photo', `url("${photo}")`);
@@ -87,8 +88,8 @@ function stepPhoto(direction) {
 
 picks.forEach((pick, index) => {
   pick.addEventListener('click', () => {
-    showPick(index);
     viewer.showModal();
+    showPick(index);
     updateGridPreviews();
   });
 });
