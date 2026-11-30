@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A New York City photo journal.">
+  <title>lena’s journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=DM+Sans:wght@400..700&amp;family=Inter:wght@600..700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="field-guide">
+  <header class="masthead site-header">
+    <nav class="journal-nav" aria-label="Main navigation">
+      <a id="home-link" href="index.html" aria-current="page">Home</a>
+      <a id="bucket-link" href="#bucket-list">Bucket List</a>
+    </nav>
+  </header>
+  <main>
+    <section id="coming-up" data-page>
+      <section class="drop" id="the-drop" aria-labelledby="drop-title">
+        <h1 class="visually-hidden" id="drop-title">lena's journal</h1>
+        <div class="lookbook">
+          <button class="lookbook-pick" type="button" data-pick="zwirner-chelsea" data-photos="assets/2026-11-23-zwirner-chelsea-01.jpg assets/2026-11-23-zwirner-chelsea-02.jpg assets/2026-11-23-zwirner-chelsea-03.jpg assets/2026-11-23-zwirner-chelsea-04.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-11-23-zwirner-chelsea-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Zwirner, Chelsea</span>
+              <time datetime="2026-11-23">Nov 23, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="anyi-sofia-house-sf" data-photos="assets/2026-09-24-anyi-sofia-house-sf-02.jpg assets/2026-09-24-anyi-sofia-house-sf-01.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-09-24-anyi-sofia-house-sf-02.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Anyi + Sofia’s house, SF</span>
+              <time datetime="2026-09-24">Sep 24, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="seattle" data-photos="assets/2026-09-18-seattle-01.jpg assets/2026-09-18-seattle-02.jpg assets/2026-09-18-seattle-03.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-09-18-seattle-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Seattle</span>
+              <time datetime="2026-09-18">Sep 18, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="moma-ps1-09-12" data-photos="assets/2026-09-12-nyc-01.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-09-12-nyc-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">MoMA PS1, LIC</span>
+              <time datetime="2026-09-12">Sep 12, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="soho-09-12" data-photos="assets/2026-09-12-nyc-02.mp4">
+            <span class="pick-photo" style="--photo: url(assets/2026-09-12-soho-cover.jpg)" aria-hidden="true"></span>
+            <video class="pick-preview" src="assets/2026-09-12-soho-preview.mp4" poster="assets/2026-09-12-soho-cover.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="pick-caption">
+              <span class="pick-place">Soho</span>
+              <time datetime="2026-09-12">Sep 12, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="nyc-09-04" data-photos="assets/2026-09-04-nyc-01.jpg assets/2026-09-04-nyc-02.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-09-04-nyc-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">NYC</span>
+              <time datetime="2026-09-04">Sep 4, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="connecticut-08-15" data-photos="assets/2026-08-15-connecticut-01.jpg assets/2026-08-15-connecticut-02.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-08-15-connecticut-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Connecticut</span>
+              <time datetime="2026-08-15">Aug 15, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="prospect-heights-08-01" data-photos="assets/2026-08-01-prospect-heights.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-08-01-prospect-heights.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Prospect Heights</span>
+              <time datetime="2026-08-01">Aug 1, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="connecticut-06-28" data-photos="assets/2026-06-28-connecticut.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-06-28-connecticut.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Connecticut</span>
+              <time datetime="2026-06-28">Jun 28, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="schmuck-ev-06-17" data-photos="assets/2026-06-17-schmuck-ev.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-06-17-schmuck-ev.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">schmuck, EV</span>
+              <time datetime="2026-06-17">Jun 17, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="four-horsemen-05-29" data-photos="assets/2026-05-29-four-horsemen-williamsburg-01.jpg assets/2026-05-29-four-horsemen-williamsburg-02.jpg assets/2026-05-29-four-horsemen-williamsburg-03.jpg assets/2026-05-29-four-horsemen-williamsburg-04.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-05-29-four-horsemen-williamsburg-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">The Four Horsemen, Williamsburg</span>
+              <time datetime="2026-05-29">May 29, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="williamsburg-05-10" data-photos="assets/2026-05-10-williamsburg.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-05-10-williamsburg.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Williamsburg</span>
+              <time datetime="2026-05-10">May 10, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="music-hall-of-williamsburg-05-06" data-photos="assets/2026-05-06-music-hall-of-williamsburg.mp4">
+            <span class="pick-photo" style="--photo: url(assets/2026-05-06-music-hall-of-williamsburg.jpg)" aria-hidden="true"></span>
+            <video class="pick-preview" src="assets/2026-05-06-music-hall-preview.mp4" poster="assets/2026-05-06-music-hall-of-williamsburg.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="pick-caption">
+              <span class="pick-place">Music Hall of Williamsburg, Williamsburg</span>
+              <time datetime="2026-05-06">May 6, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="mccarren-park-03-29" data-photos="assets/2026-03-29-mccarren-park-williamsburg.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-29-mccarren-park-williamsburg.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">McCarren Park, Williamsburg</span>
+              <time datetime="2026-03-29">Mar 29, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="trader-joes-03-24" data-photos="assets/2026-03-24-trader-joes-williamsburg.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-24-trader-joes-williamsburg.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Trader Joe’s, Williamsburg</span>
+              <time datetime="2026-03-24">Mar 24, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="berlin-03-10" data-photos="assets/2026-03-10-berlin.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-10-berlin.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Berlin</span>
+              <time datetime="2026-03-10">Mar 10, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="louisiana-museum-03-08" data-photos="assets/2026-03-08-louisiana-museum-copenhagen-01.jpg assets/2026-03-08-louisiana-museum-copenhagen-02.jpg assets/2026-03-08-louisiana-museum-copenhagen-03.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-08-louisiana-museum-copenhagen-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Louisiana Museum, Copenhagen</span>
+              <time datetime="2026-03-08">Mar 8, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="copenhagen-03-07" data-photos="assets/2026-03-07-copenhagen-01.jpg assets/2026-03-07-copenhagen-02.jpg assets/2026-03-07-copenhagen-03.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-07-copenhagen-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Copenhagen</span>
+              <time datetime="2026-03-07">Mar 7, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="salty-lunch-lady-03-02" data-photos="assets/2026-03-02-salty-lunch-lady-bushwick.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-02-salty-lunch-lady-bushwick.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Salty Lunch Lady, Bushwick</span>
+              <time datetime="2026-03-02">Mar 2, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="tims-apt-03-01" data-photos="assets/2026-03-01-tims-apt-williamsburg.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-03-01-tims-apt-williamsburg.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Tim’s apt, Williamsburg</span>
+              <time datetime="2026-03-01">Mar 1, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="cvs-wv-02-27" data-photos="assets/2026-02-27-cvs-wv.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-02-27-cvs-wv.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">CVS, WV</span>
+              <time datetime="2026-02-27">Feb 27, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="williamsburg-01-25" data-photos="assets/2026-01-25-williamsburg-01.jpg assets/2026-01-25-williamsburg-02.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-01-25-williamsburg-01.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Williamsburg</span>
+              <time datetime="2026-01-25">Jan 25, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="smithereens-01-16" data-photos="assets/2026-01-16-smithereens-ev.jpg assets/2026-01-16-smithereens-ev-02.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-01-16-smithereens-ev.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Smithereens, EV</span>
+              <time datetime="2026-01-16">Jan 16, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="home-palo-alto-01-01" data-photos="assets/2026-01-01-home-palo-alto-02.jpg assets/2026-01-01-home-palo-alto-01.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-01-01-home-palo-alto-02.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Home, Palo Alto</span>
+              <time datetime="2026-01-01">Jan 1, 2026</time>
+            </span>
+          </button>
+        </div>
+      </section>
+      <dialog id="photo-viewer" class="pick-dialog" aria-label="Journal photo viewer">
+        <form method="dialog" class="viewer-close"><button autofocus aria-label="Close photo viewer">×</button></form>
+        <button id="viewer-prev" class="viewer-arrow" type="button" aria-label="Previous item">‹</button>
+        <div class="viewer-spread">
+          <div class="viewer-media">
+            <div id="viewer-art" class="pick-photo" role="img"></div>
+            <video id="viewer-video" controls playsinline preload="metadata" hidden></video>
+          </div>
+          <div class="viewer-meta">
+            <span id="viewer-place" class="pick-place"></span>
+            <time id="viewer-date"></time>
+          </div>
+        </div>
+        <button id="viewer-next" class="viewer-arrow" type="button" aria-label="Next item">›</button>
+        <p id="viewer-status" class="visually-hidden" role="status"></p>
+      </dialog>
+    </section>
+    <section id="bucket-list" class="bucket-page" data-page hidden aria-labelledby="bucket-heading">
+      <div class="bucket-heading">
+        <h1 id="bucket-heading">December</h1>
+        <span>2026 / Bucket List</span>
+      </div>
+      <section class="bucketlist" aria-label="December bucket list">
+        <p id="bucketlist-progress" class="stamp" role="status"></p>
+        <ul>
+          <li>
+            <label><input type="checkbox" id="baselitz"><span>See Georg Baselitz’s <i>Meine Schule</i></span></label>
+            <a href="https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/">Gagosian, 555 West 24th</a>
+          </li>
+          <li>
+            <label><input type="checkbox" id="turrell"><span>See the James Turrell exhibition</span></label>
+            <a href="https://www.alminerech.com/exhibitions/12743-james-turrell">Almine Rech, Tribeca</a>
+          </li>
+          <li><label><input type="checkbox" id="power-broker"><span>Finish reading <i>The Power Broker</i></span></label></li>
+          <li><label><input type="checkbox" id="wind-up-bird"><span>Finish reading <i>The Wind-Up Bird Chronicle</i></span></label></li>
+          <li>
+            <label><input type="checkbox" id="metrograph"><span>Watch <i>And Your Bird Can Sing</i> alone</span></label>
+          </li>
+          <li><label><input type="checkbox" id="pt"><span>Start PT sessions</span></label></li>
+          <li><label><input type="checkbox" id="short-ribs"><span>Braise a short rib dish</span></label></li>
+        </ul>
+      </section>
+    </section>
+    <section id="places" data-page hidden>
+      <div class="intro">
+        <p class="stamp">NEW YORK CITY / THE ADDRESS BOOK</p>
+        <h1>Places<span>.</span></h1>
+        <p class="dek">Coffee, lunch counters, dinner rooms, and a few places to linger.</p>
+      </div>
+      <div class="section-head">
+        <div class="filters" id="place-filters" aria-label="Filter places"></div>
+        <div class="filters" aria-label="Place view">
+          <button id="list-view" aria-pressed="true">List</button>
+          <button id="map-view" aria-pressed="false">Map</button>
+        </div>
+      </div>
+      <div id="places-layout">
+        <div id="place-map" hidden><p class="stamp">NEIGHBORHOOD SKETCH</p><div class="map-surface" id="map-pins"></div></div>
+        <div id="place-cards" class="cards" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="plan" data-page hidden>
+      <div class="intro">
+        <p class="stamp">NEW YORK CITY / ONE DAY AT A TIME</p>
+        <h1>Make a day of it<span>.</span></h1>
+        <p class="dek">Start anywhere. Give the day a few anchors, or see where it takes you.</p>
+      </div>
+      <div class="planner">
+        <form id="plan-form">
+          <label for="idea">What sounds good?</label>
+          <textarea id="idea" rows="4" placeholder="Coffee downtown, Italian for lunch, see Nara, and make my 7:30 dinner in Williamsburg."></textarea>
+          <button type="button" class="example" id="example">Try the dinner-reservation example</button>
+          <div class="fields">
+            <label>Length<select id="length"><option>Day</option><option>Weekend</option></select></label>
+            <label>First day<input id="plan-date" type="date" value="2026-12-05" required></label>
+            <label>Area<select id="area"><option value="">Anywhere</option><option>Downtown Manhattan</option><option>Brooklyn</option></select></label>
+          </div>
+          <details id="anchor-fields">
+            <summary>Add a fixed stop</summary>
+            <div class="fields">
+              <label>Stop<input id="anchor-name" placeholder="Dinner at Four Horsemen" maxlength="100"></label>
+              <label>Time<input id="anchor-time" type="time"></label>
+              <label>Day<select id="anchor-day"><option value="0">First day</option><option value="1">Second day</option></select></label>
+            </div>
+          </details>
+          <button class="generate" type="submit">Build my plan</button>
+          <p class="stamp note">PROTOTYPE / PLANS USE A SMALL CURATED CATALOG</p>
+        </form>
+        <div id="itinerary" class="timeline" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <aside class="radio" aria-label="Music player">
+    <button id="radio-toggle" type="button" aria-label="Play Green Spore Valley by 2hollis">▶</button>
+    <div class="radio-window">
+      <div id="radio-track" class="radio-track">
+        <span class="radio-title">Green Spore Valley <span class="radio-artist">· 2hollis</span></span>
+        <span class="radio-title" aria-hidden="true">Green Spore Valley <span class="radio-artist">· 2hollis</span></span>
+      </div>
+    </div>
+    <progress id="radio-progress" value="0" max="1" aria-label="Track progress"></progress>
+    <audio id="radio-audio" src="assets/green-spore-valley.mp3" preload="none"></audio>
+    <span id="radio-status" class="visually-hidden" role="status"></span>
+  </aside>
+  <footer><span>OUT THERE ✳</span><span>NEW YORK PHOTO JOURNAL</span></footer>
+</body>
+</html>
