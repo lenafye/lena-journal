@@ -38,6 +38,7 @@ route();
 
 const viewer = get('photo-viewer');
 const viewerVideo = get('viewer-video');
+const mobileViewer = matchMedia('(width < 810px)');
 const picks = [...document.querySelectorAll('[data-pick]')];
 const photosByPost = picks.map(pick => pick.dataset.photos.split(' '));
 let currentPick = 0;
@@ -58,7 +59,8 @@ function showPick(index, photoIndex = 0) {
   image.hidden = isVideo;
   viewerVideo.hidden = !isVideo;
   if (isVideo) {
-    viewerVideo.muted = false;
+    // On mobile, an audible video can interrupt the music player's audio.
+    viewerVideo.muted = mobileViewer.matches && !radio.paused && !radio.ended;
     viewerVideo.src = photo;
     viewerVideo.setAttribute('aria-label', 'Video from ' + place);
     viewerVideo.play().catch(error => {
