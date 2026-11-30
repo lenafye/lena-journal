@@ -379,6 +379,21 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   color: #191919;
   text-decoration: none;
 }
+#radio-toggle::before {
+  content: '';
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+#radio-toggle[data-playing]::before {
+  width: 9px;
+  height: 10px;
+  margin-left: 0;
+  border-block: 0;
+  border-inline: 3px solid currentColor;
+}
 .radio :focus-visible { outline-color: #161616; }
 .radio-window { overflow: hidden; min-width: 0; container-type: inline-size; }
 .radio-track { display: flex; width: max-content; animation: radio-scroll 20s linear infinite; }

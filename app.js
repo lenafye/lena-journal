@@ -461,7 +461,7 @@ radioToggle.addEventListener('click', async () => {
 for (const event of ['play', 'pause', 'ended']) {
   radio.addEventListener(event, () => {
     const playing = !radio.paused && !radio.ended;
-    radioToggle.textContent = playing ? 'Ⅱ' : '▶';
+    radioToggle.toggleAttribute('data-playing', playing);
     radioToggle.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' Green Spore Valley by 2hollis');
   });
 }
