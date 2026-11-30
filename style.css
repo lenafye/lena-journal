@@ -320,9 +320,9 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   .field-guide .site-header { justify-content: center; }
   .lookbook { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lookbook-pick { aspect-ratio: 4 / 5; }
-  .pick-dialog { height: 100dvh; overflow: hidden; }
+  .pick-dialog { width: 100dvw; height: 100dvh; overflow: hidden; }
   .pick-dialog[open] { display: block; }
-  .viewer-spread { position: relative; display: block; height: 100%; touch-action: pan-y pinch-zoom; }
+  .viewer-spread { position: relative; display: block; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; }
   .viewer-media { width: 100%; height: 100%; aspect-ratio: auto; }
   .viewer-meta {
     position: absolute;
