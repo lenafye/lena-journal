@@ -207,7 +207,7 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   background-position: center 26%;
 }
 [data-pick="francines-apt-les-11-26"] .pick-photo {
-  background-position: center 51%;
+  background-position: center 56.5%;
 }
 [data-pick="seattle"] .pick-photo {
   background-position: center 70%;
@@ -323,6 +323,10 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   .field-guide .site-header { justify-content: center; }
   .lookbook { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lookbook-pick { aspect-ratio: 4 / 5; }
+  [data-pick="francines-apt-les-11-26"] .pick-photo {
+    background-size: 113% auto;
+    background-position: center bottom;
+  }
   .pick-dialog { width: 100dvw; height: 100dvh; overflow: hidden; }
   .pick-dialog[open] { display: block; }
   .viewer-spread { position: relative; display: block; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; }
