@@ -251,12 +251,12 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   color: #171717;
   opacity: 0;
   pointer-events: none;
-  font: 650 clamp(13px, 1.06vw, 16px)/1.16 'Inter', Arial, sans-serif;
-  letter-spacing: -.02em;
+  font: 400 clamp(13px, 1.06vw, 16px)/1.16 'Inter', Arial, sans-serif;
+  letter-spacing: -.01em;
   text-transform: uppercase;
 }
 .pick-place { font-weight: 700; }
-.pick-caption .pick-place { font-size: 1.14em; }
+.pick-caption .pick-place { font-size: 1.14em; font-weight: 500; }
 .lookbook-pick:focus-visible { outline: 2px solid #b80048; outline-offset: -5px; z-index: 1; }
 @media (min-width: 810px) and (hover: hover) and (pointer: fine) {
   .pick-caption { transition: opacity 120ms ease; }
