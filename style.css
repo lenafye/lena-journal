@@ -203,6 +203,12 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   inset: 0;
   background-size: cover;
 }
+[data-pick="palo-alto-12-27"] .pick-photo {
+  background-position: center 20%;
+}
+[data-pick="schmuck-east-village-12-08"] .pick-photo {
+  background-position: center 32%;
+}
 [data-pick="trader-joes-03-24"] .pick-photo {
   background-position: center 26%;
 }
