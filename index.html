@@ -16,14 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=DM+Sans:wght@400..700&amp;family=Inter:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=francine-crop-3">
+  <link rel="stylesheet" href="style.css?v=jan-2027">
   <script>
     history.scrollRestoration = 'manual';
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
       addEventListener('pageshow', () => window.scrollTo(0, 0), { once: true });
     }
   </script>
-  <script defer src="app.js?v=mobile-audio-mix-2"></script>
+  <script defer src="app.js?v=jan-2027"></script>
 </head>
 <body class="field-guide">
   <header class="masthead site-header">
@@ -37,6 +37,27 @@
       <section class="drop" id="the-drop" aria-labelledby="drop-title">
         <h1 class="visually-hidden" id="drop-title">lena's journal</h1>
         <div class="lookbook">
+          <button class="lookbook-pick" type="button" data-pick="palo-alto-12-27" data-photos="assets/2026-12-27-palo-alto.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-12-27-palo-alto.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Palo Alto</span>
+              <time datetime="2026-12-27">Dec 27, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="schmuck-east-village-12-08" data-photos="assets/2026-12-08-schmuck-east-village.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-12-08-schmuck-east-village.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">Schmuck, East Village</span>
+              <time datetime="2026-12-08">Dec 8, 2026</time>
+            </span>
+          </button>
+          <button class="lookbook-pick" type="button" data-pick="east-village-12-05" data-photos="assets/2026-12-05-east-village.jpg">
+            <span class="pick-photo" style="--photo: url(assets/2026-12-05-east-village.jpg)" aria-hidden="true"></span>
+            <span class="pick-caption">
+              <span class="pick-place">East Village</span>
+              <time datetime="2026-12-05">Dec 5, 2026</time>
+            </span>
+          </button>
           <button class="lookbook-pick" type="button" data-pick="francines-apt-les-11-26" data-photos="assets/2026-11-26-francines-apt-les-02.jpg">
             <span class="pick-photo" style="--photo: url(assets/2026-11-26-francines-apt-les-02.jpg)" aria-hidden="true"></span>
             <span class="pick-caption">
@@ -235,29 +256,46 @@
     </section>
     <section id="bucket-list" class="bucket-page" data-page hidden aria-labelledby="bucket-heading">
       <div class="bucket-heading">
-        <h1 id="bucket-heading">December</h1>
-        <span>2026 / Bucket List</span>
+        <h1 id="bucket-heading">January</h1>
+        <span>2027 / Bucket List</span>
       </div>
-      <section class="bucketlist" aria-label="December bucket list">
-        <p id="bucketlist-progress" class="stamp" role="status"></p>
+      <section class="bucketlist" data-month="2027-01" aria-label="January bucket list">
+        <p class="stamp" role="status"></p>
         <ul>
-          <li>
-            <label><input type="checkbox" id="baselitz"><span>See Georg Baselitz’s <i>Meine Schule</i></span></label>
-            <a href="https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/">Gagosian, 555 West 24th</a>
-          </li>
-          <li>
-            <label><input type="checkbox" id="turrell"><span>See the James Turrell exhibition</span></label>
-            <a href="https://www.alminerech.com/exhibitions/12743-james-turrell">Almine Rech, Tribeca</a>
-          </li>
-          <li><label><input type="checkbox" id="power-broker"><span>Finish reading <i>The Power Broker</i></span></label></li>
-          <li><label><input type="checkbox" id="wind-up-bird"><span>Finish reading <i>The Wind-Up Bird Chronicle</i></span></label></li>
-          <li>
-            <label><input type="checkbox" id="metrograph"><span>Watch <i>And Your Bird Can Sing</i> at the Metrograph</span></label>
-          </li>
-          <li><label><input type="checkbox" id="pt"><span>Start training sessions</span></label></li>
-          <li><label><input type="checkbox" id="short-ribs"><span>Braise a short rib dish</span></label></li>
+          <li><label><input type="checkbox" id="lectures"><span>Attend two lectures</span></label></li>
+          <li><label><input type="checkbox" id="metrograph-movie"><span>Catch a movie at Metrograph</span></label></li>
+          <li><label><input type="checkbox" id="cooking"><span>Cook something interesting</span></label></li>
+          <li><label><input type="checkbox" id="baking"><span>Bake something interesting</span></label></li>
+          <li><label><input type="checkbox" id="philosophy-club"><span>Go to a philosophy club meetup</span></label></li>
+          <li><label><input type="checkbox" id="books"><span>Read two books</span></label></li>
         </ul>
       </section>
+      <details>
+        <summary>December 2026</summary>
+        <section class="bucketlist" data-month="2026-12" aria-label="December bucket list">
+          <p class="stamp" role="status"></p>
+          <ul>
+            <li class="equivalent">
+            <label><input type="checkbox" id="baselitz" checked disabled><span>See Georg Baselitz’s <i>Meine Schule</i></span></label>
+            <label><input type="checkbox" id="turrell" checked disabled><span>See the James Turrell exhibition</span></label>
+            <p>I’m counting two talks instead. At NYU I went to <a href="https://isaw.nyu.edu/events/iron-age-kingdom-in-anatolia">Reconsidering the Rise of a Newly Discovered Iron Age Kingdom in Anatolia: Great King Hartapu and the Türkmen-Karahöyük Archaeological Project</a>. At Poets House I attended <a href="https://poetshouse.org/event/craft-talk-on-translating-chinese-poetry-with-arthur-sze/">Craft Talk: On Translating Chinese Poetry with Arthur Sze</a>.</p>
+          </li>
+          <li class="equivalent">
+            <label><input type="checkbox" id="power-broker" checked disabled><span>Finish reading <i>The Power Broker</i></span></label>
+            <label><input type="checkbox" id="wind-up-bird" checked disabled><span>Finish reading <i>The Wind-Up Bird Chronicle</i></span></label>
+            <p>I read <i>Dune</i>, <i>Dune Messiah</i>, and <i>Little Women</i> instead.</p>
+          </li>
+          <li>
+              <label><input type="checkbox" id="metrograph"><span>Watch <i>And Your Bird Can Sing</i> at the Metrograph</span></label>
+            </li>
+            <li><label><input type="checkbox" id="pt"><span>Start training sessions</span></label></li>
+            <li class="equivalent">
+            <label><input type="checkbox" id="short-ribs" checked disabled><span>Braise a short rib dish</span></label>
+            <p>I baked orange zest Earl Grey cookies and a miso mushroom tart instead.</p>
+          </li>
+          </ul>
+        </section>
+      </details>
     </section>
     <section id="places" data-page hidden>
       <div class="intro">

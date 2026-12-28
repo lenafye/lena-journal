@@ -385,11 +385,16 @@ footer { margin-top: 48px; padding: 18px 0 23px; border-top: 1px solid var(--lin
   text-transform: uppercase;
 }
 .field-guide .bucketlist > p { margin: 24px 0 12px; color: var(--muted); }
+.bucket-page summary { margin-top: 24px; cursor: pointer; color: var(--muted); }
 .bucketlist ul { padding: 0; margin: 0; list-style: none; }
 .bucketlist li { padding: 13px 0; border-top: 1px solid #e3e3e3; }
 .bucketlist label { display: flex; align-items: baseline; gap: 11px; font-weight: 600; cursor: pointer; }
 .bucketlist input { flex: none; width: 15px; height: 15px; margin: 0; accent-color: #171717; }
 .bucketlist input:checked + span { color: var(--muted); text-decoration: line-through; }
+.bucketlist .equivalent label { cursor: default; }
+.equivalent label + label { margin-top: 8px; }
+.equivalent p { margin: 9px 0 0 26px; font-size: 15px; line-height: 1.5; }
+.bucketlist .equivalent a { display: inline; margin: 0; color: inherit; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .bucketlist li a { display: inline-block; margin: 3px 0 0 26px; color: var(--muted); font-size: 14px; }
 .radio {
   position: fixed;

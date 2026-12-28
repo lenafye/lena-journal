@@ -439,38 +439,43 @@ get('example').addEventListener('click', () => {
 });
 renderPlan();
 
-const checklist = document.querySelector('.bucketlist');
-const items = [...checklist.querySelectorAll('input[type="checkbox"]')];
-const progress = document.getElementById('bucketlist-progress');
-const storageKey = 'out-there:bucketlist:2026-12';
-let saved = true;
+for (const checklist of document.querySelectorAll('.bucketlist')) {
+  const items = [...checklist.querySelectorAll('input[type="checkbox"]')];
+  const progress = checklist.querySelector('[role="status"]');
+  const storageKey = `out-there:bucketlist:${checklist.dataset.month}`;
+  let saved = true;
 
-try {
-  const completed = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(completed)) {
-    for (const item of items) item.checked = completed.includes(item.id);
-  }
-} catch {
-  // Keep the checklist usable even if stored progress cannot be read.
-}
-
-function showProgress() {
-  const count = items.filter(item => item.checked).length;
-  progress.textContent = `${count} of ${items.length} done`;
-  if (!saved) progress.textContent += ' · Progress could not be saved in this browser.';
-}
-
-checklist.addEventListener('change', () => {
   try {
-    const completed = items.filter(item => item.checked).map(item => item.id);
-    localStorage.setItem(storageKey, JSON.stringify(completed));
-    saved = true;
+    const completed = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(completed)) {
+      for (const item of items) {
+        if (!item.disabled) item.checked = completed.includes(item.id);
+      }
+    }
   } catch {
-    saved = false;
+    // Keep the checklist usable even if stored progress cannot be read.
   }
+
+  function showProgress() {
+    const count = items.filter(item => item.checked).length;
+    progress.textContent = `${count} of ${items.length} done`;
+    const equivalents = items.filter(item => item.disabled && item.checked).length;
+    if (equivalents) progress.textContent += ` · ${equivalents} by substitution`;
+    if (!saved) progress.textContent += ' · Progress could not be saved in this browser.';
+  }
+
+  checklist.addEventListener('change', () => {
+    try {
+      const completed = items.filter(item => !item.disabled && item.checked).map(item => item.id);
+      localStorage.setItem(storageKey, JSON.stringify(completed));
+      saved = true;
+    } catch {
+      saved = false;
+    }
+    showProgress();
+  });
   showProgress();
-});
-showProgress();
+}
 
 const radio = get('radio-audio');
 const radioToggle = get('radio-toggle');
